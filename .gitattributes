@@ -1,0 +1,2 @@
+# Kaiju compares skills byte for byte: never convert line endings.
+skills/** -text

@@ -1,0 +1,6 @@
+apiVersion: kobe.dev/skill/v1
+name: skill-creator
+version: 1.4.0
+summary: "Interview, draft, test and improve a Kaiju skill as the user's skill draft, with the draft tools: SKILL.md, scripts, references and evals, by Kaiju's rules."
+license: Apache-2.0
+changelog: Works on the user's skill draft in Kaiju with the draft tools (read, edit, test, eval estimate, case suggestions) and starts the draft early, in the current conversation (KOBE-962).
