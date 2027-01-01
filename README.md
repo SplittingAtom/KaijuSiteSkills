@@ -9,7 +9,7 @@ install without internet access has all of them.
 | Skill | What it does |
 | --- | --- |
 | `agent-creator` | Interviews you and drafts, tests and improves a Kaiju agent |
-| `charts` | Bar, line, scatter and pie charts from CSV or Excel data |
+| `charts` | Bar, line, scatter and histogram charts from CSV or Excel data |
 | `code-review` | Checks files or a git diff for risky patterns, secrets and style |
 | `data-analysis` | Profiles and queries CSV, Excel and Parquet data |
 | `docx` | Creates and reads Word documents |
