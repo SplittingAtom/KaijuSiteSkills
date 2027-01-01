@@ -37,7 +37,8 @@ format is described in Kaiju's
    refuse changed files under a version they already have. Use a patch or minor version for a
    change that keeps the skill working the same way. Use a new major version for one that does not,
    because installs then wait for an admin.
-3. Open a pull request.
+3. Open a pull request. It is checked with Kaiju's own rules: every skill must be a valid package, pass
+   Kaiju's scanner, and have a higher version when its files changed.
 
 To add a skill, add a directory with `SKILL.md` and `kaiju.skill.yaml`, starting at version `1.0.0`.
 It becomes a default skill on every install that updates, so open an issue first.
