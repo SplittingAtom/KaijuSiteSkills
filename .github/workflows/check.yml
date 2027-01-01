@@ -1,0 +1,52 @@
+# Checks every pull request with Kaiju's own rules, before anything reaches an install: each skill
+# is a valid package, passes Kaiju's scanner, and has a higher version when its files changed.
+name: check
+
+on:
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: The pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: head
+      - name: What it changes
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      # Raise this commit to check with newer rules.
+      - name: Kaiju, for its rules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: SplittingAtom/kaiju
+          ref: 102c11bdc27b89608f8a30000a5eb697a8b67ac5
+          path: kaiju
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: kaiju/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: kaiju/.nvmrc
+      - name: Build the checker
+        working-directory: kaiju
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec turbo run build --filter=@kaiju/server
+      - name: Check the skills
+        working-directory: kaiju
+        run: pnpm --filter @kaiju/server skills:check "$GITHUB_WORKSPACE/head" --base "$GITHUB_WORKSPACE/base"
